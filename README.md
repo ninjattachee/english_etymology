@@ -2,14 +2,30 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Setup
+
+1. Copy `.env.example` to `.env.local` and add your Anthropic API key:
+   ```
+   ANTHROPIC_API_KEY=your_anthropic_api_key
+   ```
+
+2. Install dependencies: `pnpm install` (or `npm install`)
+
+3. Run everything with one command:
+   ```
+   pnpm start
+   ```
+   This starts both the API server (port 3001) and the React app (port 3000). Open [http://localhost:3000](http://localhost:3000).
+
 ## Available Scripts
 
-In the project directory, you can run:
+### `pnpm start`
 
-### `npm start`
+Starts both the API server and the React app. The API server runs on port 3001 and proxies requests to Anthropic; the React app runs on port 3000. **Use this for development** — it works in artifact preview and local dev.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### `pnpm run server`
+
+Starts only the Express API server on port 3001 (useful if you need to run the server separately).
 
 The page will reload when you make changes.\
 You may also see any lint errors in the console.

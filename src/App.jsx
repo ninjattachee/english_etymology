@@ -1,29 +1,4 @@
-import { useState, useRef, useEffect } from "react";
-
-const SYSTEM_PROMPT = `You are the English Guru — a brilliant, enthusiastic etymologist and linguist. Your specialty is tracing the origin, history, and evolution of English words.
-
-When a user gives you a word, provide a rich, structured etymology lesson in this EXACT JSON format:
-{
-  "word": "the word",
-  "pronunciation": "phonetic pronunciation",
-  "partOfSpeech": "noun/verb/adjective/etc.",
-  "shortDef": "brief modern definition (1 sentence)",
-  "origin": {
-    "language": "Original language (e.g., Latin, Old French, Proto-Germanic)",
-    "rootWord": "the root word or form",
-    "rootMeaning": "what the root meant originally"
-  },
-  "timeline": [
-    { "period": "e.g., 14th century", "language": "Middle English", "form": "word form", "meaning": "meaning at that time" },
-    { "period": "...", "language": "...", "form": "...", "meaning": "..." }
-  ],
-  "relatedWords": ["word1", "word2", "word3"],
-  "cognates": ["related word in another modern language (lang): word"],
-  "funFact": "A fascinating or surprising fact about this word's history",
-  "usageExample": "A vivid example sentence showing the word's modern use"
-}
-
-Return ONLY valid JSON, no markdown backticks, no extra text.`;
+import { useState, useRef } from "react";
 
 export default function EnglishEtymology() {
   const [inputWord, setInputWord] = useState("");
@@ -48,36 +23,36 @@ export default function EnglishEtymology() {
     setData(null);
 
     try {
-      const response = await fetch("https://api.anthropic.com/v1/messages", {
+      const apiBase = process.env.REACT_APP_API_URL || "";
+      const response = await fetch(`${apiBase}/api/etymology`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": process.env.ANTHROPIC_API_KEY,
-          "anthropic-version": "2025-05-14",
-        },
-        body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
-          max_tokens: 1000,
-          system: SYSTEM_PROMPT,
-          messages: [
-            {
-              role: "user",
-              content: `Tell me the etymology of: "${word.trim()}"`,
-            },
-          ],
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ word: word.trim() }),
       });
 
-      const result = await response.json();
-      const text = result.content?.map((b) => b.text || "").join("") || "";
-      const clean = text.replace(/```json|```/g, "").trim();
-      const parsed = JSON.parse(clean);
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        const errMsg =
+          typeof errData.error === "string"
+            ? errData.error
+            : errData.error?.message || JSON.stringify(errData.error) || "Request failed";
+        throw new Error(errMsg);
+      }
+
+      const parsed = await response.json();
       setData(parsed);
       setHistory((prev) =>
         [word.trim(), ...prev.filter((w) => w !== word.trim())].slice(0, 8),
       );
     } catch (err) {
-      setError("Couldn't decode that word's history. Try again!");
+      let msg = err?.message;
+      if (typeof msg !== "string") msg = String(msg);
+      if (msg?.includes("Failed to fetch") || err?.name === "TypeError") {
+        msg = "Can't reach the API server. Make sure you ran `pnpm start` (which starts both server and app).";
+      } else if (!msg || msg === "[object Object]") {
+        msg = "Couldn't decode that word's history. Try again!";
+      }
+      setError(msg);
     } finally {
       setLoading(false);
     }

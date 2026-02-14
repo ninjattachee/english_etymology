@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1e1a12"/>
+      <stop offset="100%" stop-color="#0f0e0c"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8c878" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="64" height="64" rx="12" fill="url(#bgGrad)"/>
+  <rect width="64" height="64" rx="12" fill="url(#glowGold)"/>
+
+  <!-- Subtle border -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="11" fill="none" stroke="#c9a96e" stroke-width="0.8" stroke-opacity="0.4"/>
+
+  <!-- Corner ornaments -->
+  <g stroke="#c9a96e" stroke-width="0.8" stroke-opacity="0.5" fill="none">
+    <path d="M8 8 L8 13 M8 8 L13 8"/>
+    <path d="M56 8 L56 13 M56 8 L51 8"/>
+    <path d="M8 56 L8 51 M8 56 L13 56"/>
+    <path d="M56 56 L56 51 M56 56 L51 56"/>
+  </g>
+
+  <!-- Quill feather -->
+  <g filter="url(#glow)">
+    <!-- Main feather shaft -->
+    <path d="M32 52 Q28 42 22 30 Q18 20 24 12 Q30 5 38 10 Q46 15 44 26 Q42 34 36 40 Q34 44 32 52Z"
+          fill="#c9a96e" fill-opacity="0.15" stroke="#c9a96e" stroke-width="0.6"/>
+
+    <!-- Feather barbs - left side -->
+    <path d="M24 12 Q26 16 28 20 M22 30 Q25 28 28 27 M23 36 Q26 34 29 33"
+          stroke="#c9a96e" stroke-width="0.7" fill="none" stroke-opacity="0.7"/>
+
+    <!-- Feather barbs - right side -->
+    <path d="M38 10 Q37 15 36 19 M44 24 Q41 25 38 26 M43 30 Q40 31 37 33"
+          stroke="#c9a96e" stroke-width="0.7" fill="none" stroke-opacity="0.7"/>
+
+    <!-- Central shaft line -->
+    <path d="M32 52 Q31 44 30 38 Q28 28 26 18 Q25 13 26 10"
+          stroke="#e8c878" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+
+    <!-- Quill tip / nib -->
+    <path d="M32 52 L30 56 L33 54 L31 58 L33.5 53Z"
+          fill="#c9a96e" stroke="#c9a96e" stroke-width="0.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Letter "E" mark - subtle, top left area -->
+  <text x="10" y="22" font-family="Palatino, serif" font-size="10" font-weight="bold"
+        fill="#c9a96e" fill-opacity="0.55" letter-spacing="0">E</text>
+
+  <!-- Ink dot at nib -->
+  <circle cx="31.5" cy="57" r="1.2" fill="#c9a96e" opacity="0.7"/>
+</svg>
